@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Login Form</h2>
+    
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="number" id="age" placeholder="Enter Age">
+    
+        <button onclick="validateForm()">Login</button>
+    
+        <p id="message"></p>
+    </div>
+    
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let age = document.getElementById("age").value;
+            let message = document.getElementById("message");
+
+            // Name validation
+            if (name === "") {
+                message.style.color = "red";
+                message.innerText = "Name cannot be empty!";
+                return;
+            }
+
+            // Age validation
+            if (age === "" || age < 18) {
+                message.style.color = "red";
+                message.innerText = "You must be 18 or older to login!";
+                return;
+            }
+
+            // Success
+            message.style.color = "green";
+            message.innerText = "Login Successful!";
+        }
+    </script>
+
+</body>
+</html>
